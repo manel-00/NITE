@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITE</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "/three/three.module.js", "three/addons/": "/three/addons/" } }</script>
+</head>
+<body>
+<canvas id="club"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<main id="door">
+  <form id="joinForm">
+    <h1>NITE</h1>
+    <p>Get dressed. The floor's already moving.</p>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="16" autocomplete="nickname" placeholder="Guest">
+    <div id="options"></div>
+    <button class="enter">Enter the club</button>
+  </form>
+  <canvas id="preview" aria-label="Preview of your character"></canvas>
+</main>
+
+<div id="hud" hidden>
+  <button id="sit" type="button" hidden></button>
+  <header>
+    <strong>NITE</strong>
+    <span id="count"></span>
+    <button id="mute" type="button" aria-pressed="false">Sound on</button>
+  </header>
+
+  <aside id="dj">
+    <div class="djHead">
+      <h2>Now playing</h2>
+      <button id="djToggle" type="button" aria-expanded="true" aria-controls="djBody">Hide</button>
+    </div>
+    <div id="djBody">
+    <div id="playerWrap" hidden><div id="player"></div></div>
+    <p id="nowText">House mix by the DJ</p>
+    <form id="songForm">
+      <label for="song">Request a song</label>
+      <div class="row"><input id="song" placeholder="Paste a YouTube link" autocomplete="off"><button>Send</button></div>
+    </form>
+    <p id="notice" role="status"></p>
+    <ol id="queue"></ol>
+    </div>
+  </aside>
+
+  <footer>
+    <div id="dances" role="group" aria-label="Dance moves"></div>
+    <form id="chatForm" class="row">
+      <input id="chat" maxlength="120" placeholder="Press Enter to say something" autocomplete="off" aria-label="Say something">
+      <button>Say</button>
+    </form>
+    <p class="help">WASD or tap the floor to walk · drag to look around · 1–6 to dance · Space to jump · E to sit by a stool or sofa</p>
+  </footer>
+  <p id="log" class="sr" role="log"></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
